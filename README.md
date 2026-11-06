@@ -111,6 +111,8 @@ The evaluation uses binary relevance. P@10 divides by 10, Recall@100 divides by 
 
 The Pages workflow rebuilds the app from the public sources and publishes `dist/`. A built copy can also be served by any static host over HTTPS. The generated corpus and model assets are excluded from Git history.
 
+The [versioned release](https://github.com/shreybansal365/scifact-search-lab/releases/tag/v1.0.0) includes a ready-to-serve copy of the deployed app with its corpus and model assets. Unzip it and run `python -m http.server 8000` in the extracted directory to use that snapshot locally.
+
 ## Scope
 
 SciFact is a small, mainly biomedical benchmark of abstracts with incomplete judgments. The reported ranking differences apply to this split and configuration. The app retrieves potentially relevant papers for a query. Its support and contradiction badges are dataset annotations for the matching claim and abstract pair. Novel queries receive ranked abstracts without verdicts.

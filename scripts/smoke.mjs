@@ -100,6 +100,19 @@ try {
   await mobile.getByRole('link', { name: 'Benchmark', exact: true }).click();
   await mobile.getByRole('heading', { name: 'How the rankers performed.' }).waitFor();
   await noOverflow(mobile);
+  const metricResponse = await page.request.get(new URL('data/benchmark.json', base).href);
+  assert.equal(metricResponse.status(), 200);
+  assert.equal((await metricResponse.json()).results.rrf.ndcg10, 0.714);
+  const fallback = await browser.newPage();
+  await fallback.route('**/model/model_quantized.onnx', route => route.abort());
+  const failingUrl = new URL(base);
+  failingUrl.searchParams.set('q', 'How does sleep affect memory?');
+  failingUrl.searchParams.set('method', 'dense');
+  await fallback.goto(failingUrl.href);
+  await fallback.getByRole('heading', { name: 'Search could not finish' }).waitFor({ timeout: 90000 });
+  await fallback.getByRole('button', { name: 'Use keyword search' }).click();
+  await fallback.locator('.result-card').first().waitFor();
+  console.log('Semantic download failure recovered through keyword search.');
   assert.deepEqual(problems, [], 'Browser or asset errors');
   console.log('Benchmark and 390 px mobile layout passed.');
 } finally {

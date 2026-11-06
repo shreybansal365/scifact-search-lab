@@ -43,7 +43,7 @@ def precision_recall(benchmark):
         ax.plot(benchmark["recall"], result["precision"], label=NAMES[method], color=COLORS[method],
                 linestyle=STYLES[method], linewidth=2, marker="o", markersize=2.6)
     ax.set(xlim=(0, 1), ylim=(0, 1), xlabel="Recall", ylabel="Interpolated precision")
-    ax.set_title("Precision–recall on 300 SciFact test claims", loc="left", pad=11, weight="bold")
+    ax.set_title("Precision and recall on 300 SciFact test claims", loc="left", pad=11, weight="bold")
     ax.set_xticks(benchmark["recall"])
     ax.grid(axis="y")
     ax.legend(frameon=False, loc="upper right", ncol=2)
@@ -53,14 +53,14 @@ def precision_recall(benchmark):
 def dataset_figure(benchmark):
     lengths = [len(doc["text"].split()) for doc in json.loads(gzip.decompress((DATA / "corpus.json.gz").read_bytes()))]
     fig, (left, right) = plt.subplots(1, 2, figsize=(7.0, 2.95), layout="constrained")
-    bins = np.arange(0, 601, 40)
-    left.hist(np.minimum(lengths, 599), bins=bins, color="#087863", edgecolor="white")
+    bins = np.arange(0, 641, 40)
+    left.hist(np.minimum(lengths, 620), bins=bins, color="#087863", edgecolor="white")
     median = benchmark["abstractWords"]["p50"]
     left.axvline(median, color=INK, linestyle="--", linewidth=1.2, label=f"Median {median} words")
     left.set(xlabel="Words per abstract", ylabel="Abstracts")
     left.set_title("Corpus length", loc="left", weight="bold")
     left.legend(frameon=False, fontsize=8)
-    left.set_xticks([0, 120, 240, 360, 480, 600], ["0", "120", "240", "360", "480", "600+"])
+    left.set_xticks([0, 120, 240, 360, 480, 620], ["0", "120", "240", "360", "480", "600+"])
     counts = benchmark["relevantCounts"]
     bars = right.bar(counts.keys(), counts.values(), color="#234e70", width=0.58)
     right.bar_label(bars, padding=3, fontsize=9)
@@ -74,8 +74,8 @@ def pipeline_figure():
     ax.set(xlim=(0, 12), ylim=(0, 5))
     ax.axis("off")
     boxes = [
-        (0.15, 2.02, 2.05, 0.9, "Claim or question", "#f0f5f5"),
-        (3.00, 3.41, 2.44, 0.92, "Sparse preprocessing\nInverted index", "#e7f0f5"),
+        (0.15, 2.02, 2.05, 0.9, "Claim or\nquestion", "#f0f5f5"),
+        (3.00, 3.41, 2.44, 0.92, "Sparse tokens\nInverted index", "#e7f0f5"),
         (3.00, 0.64, 2.44, 0.92, "MiniLM encoder\n384-D vectors", "#f0eaf3"),
         (6.17, 3.41, 2.04, 0.92, "TF-IDF & BM25", "#e7f0f5"),
         (6.17, 0.64, 2.04, 0.92, "Dense cosine", "#f0eaf3"),
