@@ -1,0 +1,11 @@
+.cache/
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+dist/
+public/data/
+public/model/
+.DS_Store
+test-results/
+playwright-report/

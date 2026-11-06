@@ -1,0 +1,47 @@
+{
+  "samples": 10000,
+  "seed": 71,
+  "comparison": "Hybrid RRF minus BM25",
+  "paired": {
+    "precision_at_10": {
+      "delta": 0.004000000000000001,
+      "percentile95": [
+        0.0010000000000000002,
+        0.007
+      ],
+      "higher": 15,
+      "lower": 4,
+      "equal": 281
+    },
+    "recall_at_100": {
+      "delta": 0.03744444444444445,
+      "percentile95": [
+        0.01844166666666667,
+        0.060113888888888856
+      ],
+      "higher": 14,
+      "lower": 0,
+      "equal": 286
+    },
+    "average_precision": {
+      "delta": 0.025433768651873714,
+      "percentile95": [
+        -0.0017248249646611112,
+        0.05181140470743245
+      ],
+      "higher": 94,
+      "lower": 44,
+      "equal": 162
+    },
+    "ndcg_at_10": {
+      "delta": 0.02634565183160193,
+      "percentile95": [
+        0.0035138170033885826,
+        0.04850850215500133
+      ],
+      "higher": 71,
+      "lower": 31,
+      "equal": 198
+    }
+  }
+}

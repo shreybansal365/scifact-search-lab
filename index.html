@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f4ed" />
+    <meta name="description" content="Search 5,183 scientific abstracts, compare four retrieval algorithms, and explore the SciFact benchmark." />
+    <link rel="icon" type="image/svg+xml" href="./mark.svg" />
+    <title>SciFact Search Lab</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="./" data-view="search" aria-label="SciFact Search Lab home">
+          <img src="./mark.svg" width="36" height="36" alt="" />
+          <span>SciFact<span class="brand-sub">Search Lab</span></span>
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="?view=search" data-view="search" aria-current="page">Search</a>
+          <a href="?view=benchmark" data-view="benchmark">Benchmark</a>
+          <a href="?view=method" data-view="method">Method</a>
+        </nav>
+        <a class="repo-link" href="https://github.com/shreybansal365/scifact-search-lab" target="_blank" rel="noopener" aria-label="View source on GitHub">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 6 2 12l6 6m8-12 6 6-6 6M14 4l-4 16"/></svg>
+          <span>Source</span>
+        </a>
+      </div>
+    </header>
+    <main id="main" class="shell">
+      <section id="search-view" aria-labelledby="search-heading">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="status-dot"></span> Scientific literature retrieval</div>
+            <h1 id="search-heading" tabindex="-1">Find the paper<br /><em>behind the claim.</em></h1>
+            <p>Search scientific abstracts by keyword or meaning. Compare the rankings and inspect the evidence behind an annotated claim.</p>
+            <div class="hero-stats" id="hero-stats"></div>
+          </div>
+          <figure class="corpus-map" aria-labelledby="map-caption">
+            <div class="map-top">
+              <span><i></i> CORPUS MAP</span><span>01 / SCIFACT</span>
+            </div>
+            <svg id="projection" viewBox="0 0 400 188" role="img" aria-label="Two-dimensional PCA projection of sampled SciFact abstract embeddings"></svg>
+            <figcaption id="map-caption"><span>PCA of MiniLM embeddings</span><span id="map-count"></span></figcaption>
+          </figure>
+        </div>
+        <section class="search-panel" aria-label="Search controls">
+          <form id="query-form" role="search">
+            <label for="query">Enter a claim or question</label>
+            <div class="query-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4.7 4.7" stroke-linecap="round"/></svg>
+              <input id="query" name="q" type="search" placeholder="e.g. How does sleep affect memory?" maxlength="500" autocomplete="off" required />
+              <button type="submit" class="button primary">Search <span aria-hidden="true">↗</span></button>
+            </div>
+          </form>
+          <div class="controls">
+            <div class="ranker-tabs" id="rankers" role="group" aria-label="Ranking method"></div>
+            <button type="button" id="compare-button" class="button secondary" data-method="compare" aria-pressed="false">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="4" width="15" height="12" rx="2"/><path d="M7.5 4v12m5-12v12"/></svg> Compare all
+            </button>
+          </div>
+          <div class="examples"><span>Try a labeled claim</span><div id="examples"></div></div>
+        </section>
+        <div id="search-status" class="sr-only" role="status" aria-live="polite"></div>
+        <section id="results" class="results-section" aria-label="Search results"></section>
+      </section>
+      <section id="benchmark-view" aria-labelledby="benchmark-heading" hidden></section>
+      <section id="method-view" aria-labelledby="method-heading" hidden></section>
+    </main>
+    <footer class="footer">
+      <div class="shell footer-inner">
+        <div class="footer-brand"><img src="./mark.svg" width="24" height="24" alt="" /><span>SciFact Search Lab</span></div>
+        <p>Coursework in information retrieval · SciFact / BEIR</p>
+        <a href="?view=method" data-view="method">Data &amp; credits <span aria-hidden="true">↗</span></a>
+      </div>
+    </footer>
+    <dialog id="paper" aria-labelledby="paper-title">
+      <div id="paper-content"></div>
+    </dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "documents": 5183,
+  "trainQueries": 809,
+  "trainJudgments": 919,
+  "testQueries": 300,
+  "testJudgments": 339,
+  "dataset": "BEIR SciFact",
+  "split": "BEIR test (original SciFact development split)",
+  "model": "Xenova/all-MiniLM-L6-v2",
+  "modelRevision": "751bff37182d3f1213fa05d7196b954e230abad9",
+  "dimensions": 384,
+  "maxTokens": 256,
+  "encodeBatchSize": 16,
+  "encoderThreads": 4,
+  "onnxruntime": "1.31.1",
+  "corpusSha256": "536e14446a0ba56ed1398ab1055f39fe852686ecad24a6306c80c490fa8e0165",
+  "scifactSha256": "11c621288d41ac144d29b13b0f8503b3820b7d6e8b1f6ff24dff335c196d76be",
+  "modelSha256": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1",
+  "vocabulary": 26360,
+  "meanIndexLength": 155.175188,
+  "abstractWords": {
+    "p10": 116,
+    "p50": 192,
+    "p90": 295
+  },
+  "relevantCounts": {
+    "1": 277,
+    "2": 14,
+    "3": 4,
+    "4": 3,
+    "5": 2
+  },
+  "configs": {
+    "bm25K1": 1.2,
+    "bm25B": 0.75,
+    "rrfK": 60,
+    "rrfDepth": 1000
+  },
+  "timing": {
+    "processor": "Apple M1",
+    "platform": "darwin arm64",
+    "ramGiB": 8,
+    "node": "v24.13.0",
+    "includes": "Warm query preparation, encoding (dense and hybrid), scoring, sorting, and fusion. Excludes downloads, rendering, and index construction."
+  },
+  "measuredOn": "2026-11-06",
+  "recall": [
+    0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1
+  ],
+  "results": {
+    "bm25": {
+      "p10": 0.091,
+      "recall100": 0.930889,
+      "map": 0.644571,
+      "ndcg10": 0.687655,
+      "p50Ms": 0.582458,
+      "p95Ms": 0.87475,
+      "precision": [
+        0.657094,
+        0.657094,
+        0.657094,
+        0.654594,
+        0.651774,
+        0.651056,
+        0.642044,
+        0.635824,
+        0.633967,
+        0.633515,
+        0.633515
+      ]
+    },
+    "tfidf": {
+      "p10": 0.091,
+      "recall100": 0.929889,
+      "map": 0.611785,
+      "ndcg10": 0.6636,
+      "p50Ms": 0.569625,
+      "p95Ms": 0.892834,
+      "precision": [
+        0.626657,
+        0.626657,
+        0.626657,
+        0.621601,
+        0.615841,
+        0.615834,
+        0.60525,
+        0.602063,
+        0.601929,
+        0.601236,
+        0.601236
+      ]
+    },
+    "dense": {
+      "p10": 0.089333,
+      "recall100": 0.926667,
+      "map": 0.610135,
+      "ndcg10": 0.652081,
+      "p50Ms": 4.536833,
+      "p95Ms": 5.630125,
+      "precision": [
+        0.620328,
+        0.620328,
+        0.620328,
+        0.618624,
+        0.615569,
+        0.615328,
+        0.607228,
+        0.60456,
+        0.603893,
+        0.603681,
+        0.603681
+      ]
+    },
+    "rrf": {
+      "p10": 0.095,
+      "recall100": 0.968333,
+      "map": 0.670005,
+      "ndcg10": 0.714,
+      "p50Ms": 5.363,
+      "p95Ms": 6.621625,
+      "precision": [
+        0.684876,
+        0.684876,
+        0.684876,
+        0.683765,
+        0.679487,
+        0.675158,
+        0.663352,
+        0.660378,
+        0.659489,
+        0.658685,
+        0.658685
+      ]
+    }
+  }
+}
