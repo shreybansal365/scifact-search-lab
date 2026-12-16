@@ -17,7 +17,7 @@ Built with JavaScript, Python, ONNX Runtime Web and WebAssembly.
 
 For [claim 1088](https://shreybansal365.github.io/scifact-search-lab/?view=claims#find=1088), BM25 puts the relevant paper at **57**. MiniLM puts it at **1**. Combining their rankings moves the paper to **6**. On [claim 1024](https://shreybansal365.github.io/scifact-search-lab/?view=claims#find=1024), the same fusion rule moves the relevant paper *down* from first to sixth.
 
-Open either claim and choose **Compare live**. Select a rank in the dark strip to read the corresponding paper, even if it falls below the four visible results.
+Open either claim and choose **Compare live**. Select a rank in the dark strip to read the paper, even if it falls below the four visible results. All 300 built-in claims work without downloading the MiniLM model.
 
 ![Live rankings for claim 1088 with shortcuts to the first relevant hit for each method](docs/screenshots/compare.png)
 
@@ -33,15 +33,15 @@ Open either claim and choose **Compare live**. Select a rank in the dark strip t
 
 ![Claims filtered and compared by rank](docs/screenshots/claims.png)
 
-![SciFact rationale for the first example](docs/screenshots/evidence.png)
+![The highlighted sentence contradicts claim 51 about ALDH1 and breast cancer outcomes](docs/screenshots/evidence.png)
 
 ![Reading list with a note and an export action](docs/screenshots/saved.png)
 
-<img src="docs/screenshots/mobile-home.png" width="30%" alt="Mobile home screen with a search box above the map">
-<img src="docs/screenshots/mobile.png" width="30%" alt="Keyword search on a phone with the original claim and first result">
-<img src="docs/screenshots/mobile-benchmark.png" width="30%" alt="Benchmark metrics arranged for a narrow screen">
+<a href="docs/screenshots/mobile-home.png"><img src="docs/screenshots/mobile-home.png" width="30%" alt="Enlarge the mobile home screen with search above the map"></a>
+<a href="docs/screenshots/mobile.png"><img src="docs/screenshots/mobile.png" width="30%" alt="Enlarge the mobile keyword results for claim 51"></a>
+<a href="docs/screenshots/mobile-benchmark.png"><img src="docs/screenshots/mobile-benchmark.png" width="30%" alt="Enlarge the benchmark metrics on a phone"></a>
 
-[Step-by-step walkthrough](docs/demo-guide.md) · [Home page](docs/screenshots/search.png) · [Benchmark page](docs/screenshots/benchmark.png)
+[Step-by-step walkthrough](docs/demo-guide.md) · [Demo transcript](docs/demo-guide.md#transcript) · [Home page](docs/screenshots/search.png) · [Benchmark page](docs/screenshots/benchmark.png)
 
 </details>
 
@@ -73,7 +73,9 @@ The recorded Apple M1 medians include query encoding when required. They exclude
 3. **Search by meaning.** A frozen, quantized MiniLM encoder reads up to 256 tokens per input. Mean pooling and normalization produce a 384-dimensional vector. Exact cosine search scores every abstract.
 4. **Combine positions.** Reciprocal rank fusion adds `1 / (60 + rank)` for each appearance in the first 1,000 positions of the BM25 and MiniLM lists. This avoids comparing raw scores across unrelated scales.
 
-The browser loads the model, vector matrix and WebAssembly runtime on demand, about **44 MB** on first semantic use. A web worker runs retrieval. Keyword search works without the model. The interactive map shows a two-dimensional PCA projection of 314 sampled documents. Search uses the full vectors.
+**Built-in claims.** The browser fetches [verified MiniLM vectors](artifacts/reference/) for the claims and abstracts on the first semantic comparison, about **7.8 MB** in addition to the keyword search data. A web worker computes the rankings on your device. A [browser test](client/scripts/check-claims.mjs) compares all 1,200 first-relevant ranks with the recorded benchmark before deployment.
+
+**Your own questions.** BM25 and TF-IDF use only the keyword index. When you ask a new question with MiniLM, Hybrid RRF or Compare all, the browser loads the model and WebAssembly runtime on demand. You can switch to keyword search while they load. The interactive map shows a two-dimensional projection of 314 papers. Semantic search uses the full 384 dimensions for all 5,183 abstracts.
 
 ## Check the results yourself
 

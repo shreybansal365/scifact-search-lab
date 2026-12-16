@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
-import { chromium, webkit } from 'playwright';
+import { chromium, firefox, webkit } from 'playwright';
 import { mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 const base = process.env.SMOKE_URL || 'http://127.0.0.1:4173/';
-const engine = process.env.BROWSER === 'webkit' ? webkit : chromium;
+const engine = { chromium, firefox, webkit }[process.env.BROWSER ?? 'chromium'];
 const browser = await engine.launch({executablePath: engine === chromium ? process.env.CHROME_PATH : undefined});
 const dest = fileURLToPath(new URL('../../.cache/responsive/',import.meta.url));
 const capture = process.argv.includes('--screenshots');
@@ -14,7 +14,7 @@ const failures = [];
 let checked = 0;
 try {
   if (capture) await mkdir(dest,{recursive:true});
-  const page = await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1});
+  const page = await browser.newPage({viewport:{width:390,height:844},isMobile:engine !== firefox,hasTouch:true,deviceScaleFactor:1});
   page.setDefaultTimeout(12000);
   page.on('pageerror',e=>failures.push(e.message));
   await page.goto(base);

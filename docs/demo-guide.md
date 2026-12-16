@@ -12,7 +12,7 @@ Open [claim 51](https://shreybansal365.github.io/scifact-search-lab/?view=claims
 
 ## 2. See a ranking change
 
-On [claim 1088](https://shreybansal365.github.io/scifact-search-lab/?view=claims#find=1088), select **Compare live**. First use downloads the MiniLM model, vectors and WebAssembly runtime. The dark strip above the four columns opens the first relevant paper even when it falls below the visible top four.
+On [claim 1088](https://shreybansal365.github.io/scifact-search-lab/?view=claims#find=1088), select **Compare live**. The browser loads precomputed MiniLM vectors and ranks the abstracts on your device. Tap **#57** in the dark strip to open the first relevant BM25 paper, then compare its title with MiniLM’s first result.
 
 | Claim | BM25 | TF-IDF | MiniLM | Hybrid RRF |
 | --- | ---: | ---: | ---: | ---: |
@@ -35,7 +35,7 @@ Press `/` on Search, then type a question. Switch from BM25 to MiniLM or Hybrid 
 
 ## If something fails
 
-- When the model download fails, select **Use keyword search**. BM25 and TF-IDF use the sparse index and skip the model download.
+- If the first MiniLM download is taking too long or fails, select **Use keyword search**. You keep your question and get BM25 results. You can also compare any of the 300 built-in claims without downloading the model.
 - If storage is unavailable, export before closing or reloading the tab. The list only lives in memory in that session.
 - If a shared paper has no annotated evidence, check that the link includes the original claim. A missing annotation says nothing about a study’s conclusion.
 

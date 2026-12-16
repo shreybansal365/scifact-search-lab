@@ -9,9 +9,9 @@
   "web/src/encoder.js": "bb928960d2b7bf3dc95d570f944332284cd41575b0daf17c24ae37a50bfe64ba",
   "web/src/explorer.js": "18c2edfdf2fd776a0e36dfed5ff109733af9d6e9a0134a0f85e97205bdd2d9b9",
   "web/src/library.js": "43f168e0c455b501754cfc009751c386ebe33c7ecae46bc95025933cf7e22062",
-  "web/src/main.js": "50ace29de0ded2e5ce66aeabcdad2fcae47297fd38d90756da4fc95602bb2f12",
+  "web/src/main.js": "6f38cbb539a9798d8ba928aa6197fba27b6aa264a097d2f4b8ccf252912a7822",
   "web/src/map.js": "088ac46aad7c2e6f28d3e898817696f70b368341430d35f5008f96b41245b619",
   "web/src/notebook.js": "cf9d88c7bb38a963bb30932e06ad80b78a63cbc2e97c7b43dcde78447377a5fd",
-  "web/src/search-worker.js": "79cb2c144164c1e45ae8ff537adb6c48c6b433705ee03cc5be81bb428118360c",
+  "web/src/search-worker.js": "ab5b27cbed00b768068579fa7bfa7babf9cad6a824dd1916dcb648834ff06fbe",
   "web/src/style.css": "255eff12b143cff3f3e0cb891219f96f3ddb1ee0e9d2e92ce0e0e1f6b4e65f85"
 }

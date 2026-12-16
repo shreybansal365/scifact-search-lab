@@ -110,6 +110,7 @@ jobs:
           curl -fsS --retry 12 --retry-delay 1 --retry-connrefused http://127.0.0.1:4173/ -o /dev/null
           export CHROME_PATH="$(command -v google-chrome)"
           npm --prefix web run smoke
+          node web/scripts/check-claims.mjs
           node web/scripts/accessibility.mjs
           node web/scripts/responsive.mjs
       - id: upload

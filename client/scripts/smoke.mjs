@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
-import { chromium, webkit } from 'playwright';
+import { chromium, firefox, webkit } from 'playwright';
 
 const base = process.env.SMOKE_URL ?? 'http://127.0.0.1:4173/';
 const screenshots = process.argv.includes('--screenshots') ? '../docs/screenshots' : null;
 if (screenshots) await mkdir(screenshots, { recursive: true });
-const engine = process.env.BROWSER === 'webkit' ? webkit : chromium;
+const engine = { chromium, firefox, webkit }[process.env.BROWSER ?? 'chromium'];
 const browser = await engine.launch({
   executablePath: engine === chromium ? process.env.CHROME_PATH || undefined : undefined,
   headless: true,
@@ -23,7 +23,9 @@ const errors = page => {
   });
 };
 const picture = async (page, name, options = {}) => {
-  if (!screenshots) return;
+  if (!screenshots || (process.env.SCREENSHOT_ONLY && process.env.SCREENSHOT_ONLY !== name)) return;
+  await page.locator('#toast').waitFor({ state: 'hidden' });
+  await page.mouse.move(1, 1);
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: join(screenshots, name + '.png'), animations: 'disabled', ...options });
 };
@@ -84,7 +86,10 @@ try {
   await page.locator('.compare-grid').waitFor({ timeout: 90000 });
   assert.equal(await page.locator('.compare-column').count(), 4);
   assert.match(await page.locator('.compare-column').nth(2).locator('.compare-hit').first().innerText(), /Antiapoptotic BCL-2/);
-  assert.equal([...outgoing].some(url => url.endsWith('.onnx')), true);
+  const encoderAssets = url => /\.(?:onnx|wasm)$|\/model\/tokenizer|\/encoder-/.test(url);
+  assert.ok([...outgoing].some(url => url.endsWith('/data/queries.f32.gz')));
+  assert.equal([...outgoing].some(encoderAssets), false, 'A built-in claim downloaded the encoder');
+  assert.deepEqual(await page.locator('.trace button strong').allTextContents(), ['#57', '#35', '#1', '#6']);
   assert.equal([...outgoing].every(url => url.startsWith(base) || url.startsWith('blob:')), true, 'Unexpected external request');
   await page.locator('.results-heading').scrollIntoViewIfNeeded();
   await page.evaluate(() => window.scrollTo(0, document.querySelector('.search-panel').offsetTop - 18));
@@ -94,7 +99,8 @@ try {
   await page.reload();
   await page.getByRole('heading', { name: 'Hybrid RRF ranking' }).waitFor({ timeout: 90000 });
   assert.equal(await page.locator('#query').inputValue(), 'Silencing of Bcl2 is important for the maintenance and progression of tumors.');
-  console.log('On-device MiniLM, fusion, four-way comparison, and shareable URL passed.');
+  assert.equal([...outgoing].some(encoderAssets), false, 'Shared claim reloaded the encoder');
+  console.log('Four rankings and a shared claim passed without loading the encoder.');
 
   assert.ok(page.url().includes('#q='));
   // Exercise repeated copies without changing the user's system clipboard.
@@ -184,7 +190,19 @@ try {
   await page.getByRole('link', { name: 'Method', exact: true }).click();
   await page.getByRole('heading', { name: 'From claim to ranked abstracts.' }).waitFor();
 
-  const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+  await page.locator('nav [data-view="search"]').click();
+  await page.locator('#query').fill('How does sleep affect memory?');
+  await page.locator('#rankers [data-method="dense"]').click();
+  await page.getByRole('heading', { name: 'MiniLM ranking' }).waitFor({timeout:90000});
+  assert.ok([...outgoing].some(url => url.endsWith('.onnx')), 'Custom semantic search skipped the encoder');
+  assert.ok([...outgoing].some(url => url.endsWith('.wasm')), 'Custom semantic search skipped the runtime');
+  assert.ok([...outgoing].every(url => url.startsWith(base) || url.startsWith('blob:')));
+  assert.equal(await page.locator('.result-card .evidence-badge').count(), 0);
+  assert.equal(await page.locator('.result-card').count(), 6);
+  console.log('Custom MiniLM search ran on this device.');
+  await page.close();
+
+  const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: engine !== firefox, hasTouch: true, deviceScaleFactor: 2 });
   errors(mobile);
   await mobile.goto(base);
   await mobile.getByRole('heading', { name: 'Find the paper behind the claim.' }).waitFor();
@@ -207,6 +225,7 @@ try {
       await noOverflow(mobile);
     }
   }
+  await mobile.close();
   const lostStorage = await browser.newPage();
   errors(lostStorage);
   await lostStorage.addInitScript(() => Object.defineProperty(window, 'localStorage',{get() {throw new Error('Disabled');}}));
@@ -217,9 +236,10 @@ try {
   await lostStorage.locator('nav [data-view="saved"]').click();
   assert.match(await lostStorage.locator('#persistence').innerText(), /Storage unavailable/);
   assert.equal(await lostStorage.locator('.saved-item').count(), 1);
-  const metricResponse = await page.request.get(new URL('data/benchmark.json', base).href);
+  const metricResponse = await lostStorage.request.get(new URL('data/benchmark.json', base).href);
   assert.equal(metricResponse.status(), 200);
   assert.equal((await metricResponse.json()).results.rrf.ndcg10, 0.714);
+  await lostStorage.close();
   const fallback = await browser.newPage();
   await fallback.route('**/model/model_quantized.onnx', route => route.abort());
   const failingUrl = new URL(base);
@@ -230,6 +250,37 @@ try {
   await fallback.getByRole('button', { name: 'Use keyword search' }).click();
   await fallback.locator('.result-card').first().waitFor();
   console.log('Semantic download failure recovered through keyword search.');
+  await fallback.close();
+  const retry = await browser.newPage({viewport:{width:360,height:740},hasTouch:true});
+  await retry.route('**/data/queries.f32.gz', route => route.abort(), { times: 1 });
+  await retry.goto(base + '?view=claims#find=1088');
+  await retry.locator('[data-run="1088"]').tap();
+  await retry.getByRole('button', { name: 'Try again' }).tap();
+  await retry.locator('.trace').waitFor({timeout:90000});
+  assert.deepEqual(await retry.locator('.trace button strong').allTextContents(), ['#57', '#35', '#1', '#6']);
+  await retry.close();
+  console.log('Retry recovered a failed claim vector download.');
+  const slow = await browser.newPage({viewport:{width:320,height:568},hasTouch:true});
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  await slow.route('**/model/model_quantized.onnx', async route => {
+    await gate;
+    await route.abort();
+  });
+  const pending = slow.waitForRequest('**/model/model_quantized.onnx');
+  try {
+    await slow.goto(failingUrl.href);
+    await pending;
+    await noOverflow(slow);
+    await slow.getByRole('button', { name: 'Use keyword search' }).tap();
+    await slow.getByRole('heading', { name: 'BM25 ranking' }).waitFor();
+  } finally {
+    release();
+  }
+  assert.equal(await slow.locator('#query').inputValue(), failingUrl.searchParams.get('q'));
+  assert.equal(await slow.locator('#rankers [data-method="bm25"]').getAttribute('aria-pressed'), 'true');
+  await slow.close();
+  console.log('A stalled model download can be abandoned without losing the query.');
   assert.deepEqual(problems, [], 'Browser or asset errors');
   console.log('Benchmark, blocked storage and responsive layouts passed in ' + engine.name() + '.');
 } finally {

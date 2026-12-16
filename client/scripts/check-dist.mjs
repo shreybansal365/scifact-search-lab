@@ -5,6 +5,10 @@ const dist = new URL('../dist/',import.meta.url);
 const root = new URL('../../', import.meta.url);
 const files = await readdir(dist, {recursive:true});
 const home = await readFile(new URL('index.html', dist),'utf8');
+const claimVectors = await readFile(new URL('data/queries.f32.gz', dist));
+assert.ok(claimVectors.equals(await readFile(new URL('artifacts/reference/queries.f32.gz', root))),
+  'Claim vectors differ from the verified reference');
+assert.ok(claimVectors.length < 512 * 1024, 'Claim vectors exceed the 512 KiB budget');
 const demo = await readFile(new URL('walkthrough.mp4', dist));
 assert.ok(demo.equals(await readFile(new URL('docs/walkthrough.mp4', root))), 'Stale walkthrough in build');
 // The MP4 metadata must precede the media payload so playback can begin during download.
