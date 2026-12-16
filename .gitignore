@@ -1,4 +1,6 @@
 .cache/
+# Local editing files for the narrated demo. Only the final MP4 and captions ship.
+/.walkthrough/
 .venv/
 __pycache__/
 *.pyc

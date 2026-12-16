@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite';
+import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 export default defineConfig({
@@ -9,6 +10,13 @@ export default defineConfig({
     name: 'dev-style-injection',
     apply: 'serve',
     transformIndexHtml: html => html.replace("style-src 'self'", "style-src 'self' 'unsafe-inline'"),
+  }, {
+    name: 'narrated-walkthrough',
+    apply: 'build',
+    async generateBundle() {
+      const source = await readFile(new URL('../docs/walkthrough.mp4', import.meta.url));
+      this.emitFile({ type: 'asset', fileName: 'walkthrough.mp4', source });
+    },
   }],
   server: {
     fs: { allow: ['.', '../public', '../src', '../artifacts', '../node_modules'].map(

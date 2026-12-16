@@ -9,7 +9,7 @@
   "web/src/encoder.js": "bb928960d2b7bf3dc95d570f944332284cd41575b0daf17c24ae37a50bfe64ba",
   "web/src/explorer.js": "18c2edfdf2fd776a0e36dfed5ff109733af9d6e9a0134a0f85e97205bdd2d9b9",
   "web/src/library.js": "43f168e0c455b501754cfc009751c386ebe33c7ecae46bc95025933cf7e22062",
-  "web/src/main.js": "6b8496f3bd6d59ef844b610f1b36ae661d2cc2237beda95f0a0fec490744a7af",
+  "web/src/main.js": "50ace29de0ded2e5ce66aeabcdad2fcae47297fd38d90756da4fc95602bb2f12",
   "web/src/map.js": "088ac46aad7c2e6f28d3e898817696f70b368341430d35f5008f96b41245b619",
   "web/src/notebook.js": "cf9d88c7bb38a963bb30932e06ad80b78a63cbc2e97c7b43dcde78447377a5fd",
   "web/src/search-worker.js": "79cb2c144164c1e45ae8ff537adb6c48c6b433705ee03cc5be81bb428118360c",

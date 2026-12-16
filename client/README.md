@@ -14,4 +14,14 @@ Work from the repository root. Install Node.js 24, Python 3.12, uv and age 1.4.0
 
 The client configuration, package files, browser tests and build scripts live in this directory. Run `python3 scripts/client.py sync` after editing them to update the ignored working files in `web/`. Keep the archive, manifest and corresponding public files together for rollback.
 
+## Independent metric check
+
+After preparing the data, run `node scripts/benchmark.mjs --check --trec` and then `uv run --locked --with ir-measures python scripts/verify_metrics.py`. The second command uses the exported rankings in `.cache/` to recompute all 16 scores with a separate evaluation library.
+
+## Demo media
+
+The [narrated walkthrough](../docs/walkthrough.mp4) and [README animation](../docs/walkthrough.gif) are separate edits. With a preview running, `node web/scripts/media.mjs` regenerates only the GIF. When replacing the video, update the [transcript](../docs/demo-guide.md#transcript) and [timed captions](../docs/walkthrough.vtt) together. The production build includes the MP4 at the site root. The distribution check verifies the file, its H.264 video and AAC audio tracks, and fast-start metadata.
+
+## Publishing
+
 The Pages environment permits deployments from main. Review all changes to workflows and dependencies before merging. See [release controls](../SECURITY.md), [project terms](../LICENSE) and [third-party notices](../THIRD_PARTY_NOTICES.md).

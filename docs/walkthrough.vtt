@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00:00.310 --> 00:00:03.560
+How can the same paper rank 57th in one search,
+
+00:00:03.560 --> 00:00:05.088
+and first in another?
+
+00:00:05.210 --> 00:00:07.810
+SciFact Search Lab lets you explore
+
+00:00:07.810 --> 00:00:10.766
+over 5,000 abstracts right in your browser.
+
+00:00:10.850 --> 00:00:13.721
+Let’s start with this claim about tumor progression.
+
+00:00:13.990 --> 00:00:15.490
+Now click Compare all,
+
+00:00:15.490 --> 00:00:17.007
+and watch the green bar.
+
+00:00:17.200 --> 00:00:18.580
+With keyword search,
+
+00:00:18.580 --> 00:00:21.937
+the first relevant paper comes in at number 57.
+
+00:00:22.010 --> 00:00:24.110
+MiniLM searches by meaning,
+
+00:00:24.110 --> 00:00:26.265
+and puts that same paper first.
+
+00:00:26.330 --> 00:00:27.880
+Combine the two rankings,
+
+00:00:27.880 --> 00:00:29.778
+and it lands in sixth place.
+
+00:00:29.990 --> 00:00:32.750
+But does that paper actually support the claim?
+
+00:00:32.880 --> 00:00:34.770
+See the sentence highlighted here?
+
+00:00:34.770 --> 00:00:37.735
+SciFact’s reviewers say it contradicts the claim.
+
+00:00:37.950 --> 00:00:40.815
+I’ll save this paper, so I can come back to it.
+
+00:00:41.160 --> 00:00:44.291
+Here I can add a note and export my reading list.
+
+00:00:45.040 --> 00:00:47.780
+Each link takes me straight back to the evidence.

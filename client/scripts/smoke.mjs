@@ -97,6 +97,23 @@ try {
   console.log('On-device MiniLM, fusion, four-way comparison, and shareable URL passed.');
 
   assert.ok(page.url().includes('#q='));
+  // Exercise repeated copies without changing the user's system clipboard.
+  await page.evaluate(() => {
+    window.copiedLinks = [];
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true, value: { writeText: async text => window.copiedLinks.push(text) },
+    });
+  });
+  const share = page.locator('[data-share]');
+  const originalLabel = await share.innerHTML();
+  await share.dblclick();
+  assert.equal(await share.textContent(), 'Link copied');
+  assert.deepEqual(await page.evaluate(() => window.copiedLinks), [page.url(), page.url()]);
+  await page.getByRole('button', {name:'Copy search link', exact:true}).waitFor();
+  assert.equal(await share.innerHTML(), originalLabel);
+  await page.evaluate(() => { delete navigator.clipboard; delete window.copiedLinks; });
+  console.log('Repeated copy restored the search link label and icon.');
+
   await page.locator('[data-view="claims"]').first().click();
   await page.locator('.case').first().waitFor();
   await page.locator('[data-group="loss"]').click();

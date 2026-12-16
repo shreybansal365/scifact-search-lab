@@ -108,8 +108,8 @@ try {
     const timeline=frames.map(f=>"file '"+f.file+"'\nduration "+f.duration+"\n").join('')+"file '"+frames.at(-1).file+"'\n";
     await writeFile(join(cache,'frames.txt'),timeline);
     const input=['-f','concat','-safe','0','-i','frames.txt'];
-    encoder([...input,'-vf','fps=24,format=yuv420p','-c:v','libx264','-crf','17','-movflags','+faststart',join(docs,'walkthrough.mp4')]);
+    // Only regenerate the README preview. The narrated MP4 has its own edit and soundtrack.
     encoder([...input,'-filter_complex','fps=6,scale=880:-2:flags=lanczos,split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle','-loop','0',join(docs,'walkthrough.gif')]);
-    console.log('Walkthrough generated from ' +frames.length+' live UI captures.');
+    console.log('README preview generated from ' +frames.length+' live UI captures.');
   }
 } finally {await browser.close();}

@@ -1,5 +1,7 @@
 # A short tour of SciFact Search Lab
 
+[Watch the narrated demo · 50 seconds](https://shreybansal365.github.io/scifact-search-lab/walkthrough.mp4) · [Read the transcript](#transcript) · [Timed captions](walkthrough.vtt)
+
 Open the [live application](https://shreybansal365.github.io/scifact-search-lab/). All four methods search the same 5,183 scientific abstracts. You can try the examples below without signing in.
 
 ## 1. Read a contradiction
@@ -36,5 +38,24 @@ Press `/` on Search, then type a question. Switch from BM25 to MiniLM or Hybrid 
 - When the model download fails, select **Use keyword search**. BM25 and TF-IDF use the sparse index and skip the model download.
 - If storage is unavailable, export before closing or reloading the tab. The list only lives in memory in that session.
 - If a shared paper has no annotated evidence, check that the link includes the original claim. A missing annotation says nothing about a study’s conclusion.
+
+## Transcript
+
+**00:00 · One paper, four rankings**<br>
+How can the same paper rank 57th in one search, and first in another?
+
+**00:05 · Search**<br>
+SciFact Search Lab lets you explore over 5,000 abstracts right in your browser. Let’s start with this claim about tumor progression.
+
+**00:14 · Compare**<br>
+Now click **Compare all**, and watch the green bar. With keyword search, the first relevant paper comes in at number 57. MiniLM searches by meaning, and puts that same paper first. Combine the two rankings, and it lands in sixth place.
+
+**00:30 · Evidence**<br>
+But does that paper actually support the claim? See the sentence highlighted here? SciFact’s reviewers say it contradicts the claim.
+
+**00:38 · Reading list**<br>
+I’ll save this paper, so I can come back to it. Here I can add a note and export my reading list. Each link takes me straight back to the evidence.
+
+[Open the paper from the demo](https://shreybansal365.github.io/scifact-search-lab/#paper=37549932&q=Silencing+of+Bcl2+is+important+for+the+maintenance+and+progression+of+tumors.) · [Compare claim 1088](https://shreybansal365.github.io/scifact-search-lab/?view=claims#find=1088)
 
 [Benchmark files](../artifacts/) · [Data and licenses](../THIRD_PARTY_NOTICES.md) · [Project overview](../README.md)

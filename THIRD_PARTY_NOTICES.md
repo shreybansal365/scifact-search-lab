@@ -12,5 +12,6 @@ The [project terms](LICENSE) apply to Shrey Bansal’s original work. The softwa
 | Tokenizers.js | [Hugging Face Tokenizers.js](https://github.com/huggingface/tokenizers.js), Apache 2.0. |
 | Porter stemming implementation | [stemmer](https://github.com/words/stemmer), [MIT](public/licenses/Stemmer-MIT.txt). |
 | DM Sans and Newsreader | [DM Sans](public/licenses/DM-Sans-OFL.txt) and [Newsreader](public/licenses/Newsreader-OFL.txt), SIL Open Font License 1.1, packaged by Fontsource. |
+| Demo narration | The walkthrough uses speech synthesized locally with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) and [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx). The video contains the rendered voice track only. |
 
 The model and data checksums are recorded in [the preparation script](scripts/prepare.py) and [the benchmark manifest](artifacts/benchmark.json).

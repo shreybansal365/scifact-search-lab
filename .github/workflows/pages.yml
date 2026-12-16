@@ -103,8 +103,6 @@ jobs:
         run: npm run search -- --claim 1088 --method all --limit 1
       - run: npm run build
       - run: node web/scripts/check-dist.mjs
-      - name: Include the recorded walkthrough
-        run: cp docs/walkthrough.mp4 web/dist/walkthrough.mp4
       - name: Check search, notes, responsive layouts and accessibility
         run: |
           npm run preview &
