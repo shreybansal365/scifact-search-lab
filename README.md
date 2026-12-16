@@ -2,7 +2,8 @@
 
 **Search 5,183 scientific abstracts, compare four rankers and read the evidence behind a claim.** Search runs in your browser, with no account or API key.
 
-By [Shrey Bansal](https://github.com/shreybansal365) · JavaScript · Python · ONNX Runtime Web · WebAssembly
+A project by [**Shrey Bansal**](https://github.com/shreybansal365)<br>
+Built with JavaScript, Python, ONNX Runtime Web and WebAssembly.
 
 [**Open the app ↗**](https://shreybansal365.github.io/scifact-search-lab/)　[Explore 300 claims](https://shreybansal365.github.io/scifact-search-lab/?view=claims)　[Benchmark](https://shreybansal365.github.io/scifact-search-lab/?view=benchmark)　[Watch the demo](https://shreybansal365.github.io/scifact-search-lab/walkthrough.mp4)
 
