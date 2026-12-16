@@ -1,0 +1,29 @@
+{
+  "name": "scifact-search-lab",
+  "version": "1.1.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "data": "uv run --locked python scripts/reference.py && node scripts/index.mjs",
+    "data:fresh": "uv run --locked python scripts/prepare.py && node scripts/index.mjs",
+    "benchmark": "npm run data:fresh && node scripts/benchmark.mjs && uv run --locked python scripts/figures.py",
+    "test": "node --test tests/claims.test.js tests/metrics.test.js",
+    "test:engine": "node --test tests/cli.test.js tests/retrieval.test.js",
+    "verify": "node scripts/verify-results.mjs",
+    "search": "node scripts/search.mjs",
+    "check": "node scripts/benchmark.mjs --check",
+    "client:restore": "python3 scripts/client.py restore",
+    "client:seal": "python3 scripts/client.py seal",
+    "dev": "npm --prefix web run dev",
+    "build": "npm --prefix web run build",
+    "preview": "npm --prefix web run preview"
+  },
+  "dependencies": {
+    "stemmer": "2.0.1"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "description": "Inspect the SciFact Search Lab benchmark and compare four scientific abstract rankers."
+}

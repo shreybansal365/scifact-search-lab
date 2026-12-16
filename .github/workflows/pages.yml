@@ -1,0 +1,152 @@
+name: Test and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.12.7'
+          enable-cache: false
+          python-version: '3.12'
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run verify
+      - run: npm audit --audit-level=high
+      - run: uv lock --check
+      - run: uv audit --locked
+      - run: npm --prefix client audit --audit-level=high
+      - name: Validate public files and source archive
+        run: |
+          test -s client/source.tar.age
+          test -s client/manifest.json
+          python3 scripts/client.py public
+          test -z "$(git ls-files web/ '*.docx' '*.pptx' '*.pdf' '*.pem' '*.key' '.env*')"
+
+  build:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    environment: github-pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact_id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify the release tools
+        run: |
+          curl -fsSL --retry 3 --max-time 100 https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-linux-amd64.tar.gz -o "$RUNNER_TEMP/age.tar.gz"
+          echo "63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd  $RUNNER_TEMP/age.tar.gz" | sha256sum -c -
+          mkdir -p .cache
+          tar -xzf "$RUNNER_TEMP/age.tar.gz" -C .cache age/age
+          curl -fsSL --retry 3 --max-time 100 https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz -o "$RUNNER_TEMP/gitleaks.tar.gz"
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+      - name: Restore the engine and interface in the protected environment
+        env:
+          RELEASE_IDENTITY: ${{ secrets.SCIFACT_CLIENT_IDENTITY }}
+        run: |
+          umask 077
+          key="$(mktemp)"
+          trap 'rm -f "$key"' EXIT
+          printf '%s\n' "$RELEASE_IDENTITY" > "$key"
+          unset RELEASE_IDENTITY
+          SCIFACT_IDENTITY="$key" python3 scripts/client.py restore
+      - name: Check the restored source for secrets
+        run: |
+          for directory in web src scripts; do
+            "$RUNNER_TEMP/gitleaks" dir --redact --no-banner "$directory"
+          done
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.12.7'
+          python-version: '3.12'
+          enable-cache: false
+      - run: npm ci --ignore-scripts
+      - run: npm --prefix web ci --ignore-scripts
+      - run: npm --prefix web test
+      - run: python3 scripts/client.py check
+      - run: uv sync --locked
+      - run: npm run data
+      - run: npm test
+      - run: npm run test:engine
+      - name: Recompute all 16 benchmark quality scores
+        run: node scripts/benchmark.mjs --check
+      - name: Exercise command-line retrieval
+        run: npm run search -- --claim 1088 --method all --limit 1
+      - run: npm run build
+      - run: node web/scripts/check-dist.mjs
+      - name: Include the recorded walkthrough
+        run: cp docs/walkthrough.mp4 web/dist/walkthrough.mp4
+      - name: Check search, notes, responsive layouts and accessibility
+        run: |
+          npm run preview &
+          trap 'kill "$!" 2>/dev/null || true' EXIT
+          curl -fsS --retry 12 --retry-delay 1 --retry-connrefused http://127.0.0.1:4173/ -o /dev/null
+          export CHROME_PATH="$(command -v google-chrome)"
+          npm --prefix web run smoke
+          node web/scripts/accessibility.mjs
+          node web/scripts/responsive.mjs
+      - id: upload
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: web/dist
+          retention-days: 1
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        id: publish
+
+  cleanup:
+    needs: [build, deploy]
+    if: always() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.build.outputs.artifact_id != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: write
+    steps:
+      - name: Remove the temporary Pages archive after deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ needs.build.outputs.artifact_id }}
+        run: |
+          [[ "$ARTIFACT_ID" =~ ^[0-9]+$ ]]
+          gh api --method DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID"

@@ -1,0 +1,23 @@
+.cache/
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+dist/
+public/data/
+public/model/
+public/licenses/SciFact-Search-Lab.txt
+.DS_Store
+test-results/
+playwright-report/
+# Editable application and ranking code travels in client/source.tar.age.
+web/
+/src/ir.js
+/scripts/index.mjs
+/scripts/search.mjs
+/scripts/encode_query.py
+/scripts/benchmark.mjs
+.env
+.env.*
+*.pem
+*.key

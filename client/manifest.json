@@ -1,0 +1,17 @@
+{
+  "src/ir.js": "0172a341f351101a5450b09d6e3d25b887bb999d92865cfaaa89d59f773c1368",
+  "scripts/index.mjs": "93baf61f832d180c338365c531c8db1395b2bcf2be13fa43bde12619ac2a6db6",
+  "scripts/search.mjs": "b128c350b8263266815fdf3d8d2f1815d26e663e1f3fe1418e7b6f02787b6b2b",
+  "scripts/encode_query.py": "56e7f03d32ae0774f56ed2371dcc793426d8c3dabd49ad19777ef79aec739966",
+  "scripts/benchmark.mjs": "51702cbf994fd6b31d747e819e7699a69f0431e56d13f0d04125d6b148f22acc",
+  "web/index.html": "fc413cd8a8eb23bd3881cacc7a8cbcd19a26693cce00434b946bc19458a98eb6",
+  "web/src/assets.js": "bdf19e75573f66db5dfcd1ff962bf21169b5b89538f4ae2d56116bc845997260",
+  "web/src/encoder.js": "bb928960d2b7bf3dc95d570f944332284cd41575b0daf17c24ae37a50bfe64ba",
+  "web/src/explorer.js": "18c2edfdf2fd776a0e36dfed5ff109733af9d6e9a0134a0f85e97205bdd2d9b9",
+  "web/src/library.js": "43f168e0c455b501754cfc009751c386ebe33c7ecae46bc95025933cf7e22062",
+  "web/src/main.js": "6b8496f3bd6d59ef844b610f1b36ae661d2cc2237beda95f0a0fec490744a7af",
+  "web/src/map.js": "088ac46aad7c2e6f28d3e898817696f70b368341430d35f5008f96b41245b619",
+  "web/src/notebook.js": "cf9d88c7bb38a963bb30932e06ad80b78a63cbc2e97c7b43dcde78447377a5fd",
+  "web/src/search-worker.js": "79cb2c144164c1e45ae8ff537adb6c48c6b433705ee03cc5be81bb428118360c",
+  "web/src/style.css": "255eff12b143cff3f3e0cb891219f96f3ddb1ee0e9d2e92ce0e0e1f6b4e65f85"
+}

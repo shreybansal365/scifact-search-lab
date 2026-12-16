@@ -1,0 +1,8 @@
+SciFact Search Lab web client
+Copyright (c) 2026 Shrey Bansal. All rights reserved.
+
+The project terms in ../LICENSE cover the original web client and media.
+See ../THIRD_PARTY_NOTICES.md for the terms of included libraries, fonts,
+models and datasets.
+
+https://github.com/shreybansal365/scifact-search-lab/blob/main/LICENSE

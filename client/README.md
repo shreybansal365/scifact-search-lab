@@ -1,0 +1,17 @@
+# Application releases
+
+The [hosted app](https://shreybansal365.github.io/scifact-search-lab/) runs search in the browser. The public [score verifier](../src/claims.js), [metric definitions](../src/metrics.js), [data preparation](../scripts/prepare.py) and [browser tests](scripts/) let you inspect the evaluation. The editable ranking engine, search CLI and interface are encrypted using [age](https://github.com/FiloSottile/age). The [manifest](manifest.json) records the path and SHA-256 hash of each file.
+
+## Maintainer instructions
+
+Work from the repository root. Install Node.js 24, Python 3.12, uv and age 1.4.0 or newer. Keep the owner identity at `~/.config/scifact-search-lab/client.key` with owner-only access and a separate secure backup. To use a different file, set `SCIFACT_IDENTITY` to its path.
+
+1. Run `npm ci --ignore-scripts`, `uv sync --locked` and `npm run client:restore`. Restoration verifies every source file and stops before overwriting local edits.
+2. Run `npm --prefix web ci --ignore-scripts` and `npm run data`. The build checks the original SciFact and BEIR downloads and the pinned MiniLM files, loads the reference vectors and builds a sparse index.
+3. Use `npm run dev` to develop, or `npm run build` and `npm run preview` for the production preview. Run `npm run search -- --claim 1088 --method all --limit 1` for a CLI comparison.
+4. Run `npm test`, `npm run test:engine`, `npm --prefix web test`, `npm run verify`, `npm run check` and `node web/scripts/check-dist.mjs`. With a preview running and CHROME_PATH pointing to Chromium, run `npm --prefix web run smoke`, `node web/scripts/accessibility.mjs` and `node web/scripts/responsive.mjs`.
+5. After editing a protected file, run `npm run client:seal`. The command verifies a full encryption round trip. Run `python3 scripts/client.py check` and `python3 scripts/client.py public` before committing. Keep the editable files and owner key outside the Git index.
+
+The client configuration, package files, browser tests and build scripts live in this directory. Run `python3 scripts/client.py sync` after editing them to update the ignored working files in `web/`. Keep the archive, manifest and corresponding public files together for rollback.
+
+The Pages environment permits deployments from main. Review all changes to workflows and dependencies before merging. See [release controls](../SECURITY.md), [project terms](../LICENSE) and [third-party notices](../THIRD_PARTY_NOTICES.md).
