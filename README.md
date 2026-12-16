@@ -5,13 +5,13 @@
 A project by [**Shrey Bansal**](https://github.com/shreybansal365)<br>
 Built with JavaScript, Python, ONNX Runtime Web and WebAssembly.
 
-[**Open the app ↗**](https://shreybansal365.github.io/scifact-search-lab/)　[Explore 300 claims](https://shreybansal365.github.io/scifact-search-lab/?view=claims)　[Benchmark](https://shreybansal365.github.io/scifact-search-lab/?view=benchmark)　[Watch the demo](https://shreybansal365.github.io/scifact-search-lab/walkthrough.mp4)
+[**Open&nbsp;app&nbsp;↗**](https://shreybansal365.github.io/scifact-search-lab/)　[Watch&nbsp;demo&nbsp;(50s)](https://shreybansal365.github.io/scifact-search-lab/walkthrough.mp4)　[Explore&nbsp;300&nbsp;claims](https://shreybansal365.github.io/scifact-search-lab/?view=claims)　[Benchmark](https://shreybansal365.github.io/scifact-search-lab/?view=benchmark)
 
 [![Test and deploy](https://github.com/shreybansal365/scifact-search-lab/actions/workflows/pages.yml/badge.svg)](https://github.com/shreybansal365/scifact-search-lab/actions/workflows/pages.yml)
 [![Version](https://img.shields.io/github/v/release/shreybansal365/scifact-search-lab?color=176651&label=release)](https://github.com/shreybansal365/scifact-search-lab/releases)
 [![Project terms](https://img.shields.io/badge/terms-All%20rights%20reserved-173b3b)](LICENSE)
 
-[![A 25-second tour from a claim to its annotated evidence, four rankings and an exported reading list](docs/walkthrough.gif)](https://shreybansal365.github.io/scifact-search-lab/)
+[![For claim 1088, BM25 ranks the relevant paper 57th and MiniLM ranks it first. The reader sees how the paper contradicts the claim and saves it to a reading list.](docs/walkthrough.gif)](https://shreybansal365.github.io/scifact-search-lab/)
 
 ## Why compare rankings?
 

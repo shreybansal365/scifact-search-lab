@@ -20,7 +20,9 @@ After preparing the data, run `node scripts/benchmark.mjs --check --trec` and th
 
 ## Demo media
 
-The [narrated walkthrough](../docs/walkthrough.mp4) and [README animation](../docs/walkthrough.gif) are separate edits. With a preview running, `node web/scripts/media.mjs` regenerates only the GIF. When replacing the video, update the [transcript](../docs/demo-guide.md#transcript) and [timed captions](../docs/walkthrough.vtt) together. The production build includes the MP4 at the site root. The distribution check verifies the file, its H.264 video and AAC audio tracks, and fast-start metadata.
+To regenerate the [README animation](../docs/walkthrough.gif), start the production preview with `npm run preview` and run `node web/scripts/media.mjs` from the repository root in a second terminal. The script needs FFmpeg on `PATH` and either Playwright's Chromium or a Chrome executable at `CHROME_PATH`. It follows claim 1088 through the app, checks all four ranks, the evidence label and the save confirmation, and rejects GIFs of 4 MiB or larger.
+
+The [narrated walkthrough](../docs/walkthrough.mp4) is a separate video. When replacing it, update the [transcript](../docs/demo-guide.md#transcript) and [timed captions](../docs/walkthrough.vtt) together. The production build includes the MP4 at the site root. The distribution check verifies the file, its H.264 video and AAC audio tracks, and fast-start metadata.
 
 ## Publishing
 
